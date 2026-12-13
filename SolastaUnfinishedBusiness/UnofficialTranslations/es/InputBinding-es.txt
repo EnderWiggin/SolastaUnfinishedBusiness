@@ -1,8 +1,8 @@
-InputBinding/&LeftAlt=Alt izquierda+
+InputBinding/&LeftAlt=Alt izquierda +
 InputBinding/&LeftControl=Ctrl izquierda +
 InputBinding/&LeftShift=Mayús izquierda +
-InputBinding/&MainFormat=Acceso directo: {0}
-InputBinding/&OrFormat=Or
-InputBinding/&RightAlt=DerechaAlt+
-InputBinding/&RightControl=DerechaCtrl +
+InputBinding/&MainFormat=Atajo: {0}
+InputBinding/&OrFormat=o
+InputBinding/&RightAlt=Alt derecha +
+InputBinding/&RightControl=Ctrl derecha +
 InputBinding/&RightShift=Mayús derecha +

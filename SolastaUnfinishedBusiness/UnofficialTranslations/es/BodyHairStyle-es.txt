@@ -1,5 +1,5 @@
-BodyHairStyle/&Hairstyle_A=Corte Pixie
-BodyHairStyle/&Hairstyle_B=Medio
+BodyHairStyle/&Hairstyle_A=Corte pixie
+BodyHairStyle/&Hairstyle_B=Media melena
 BodyHairStyle/&Hairstyle_C=Corto
-BodyHairStyle/&Hairstyle_D=Bun
+BodyHairStyle/&Hairstyle_D=Moño
 BodyHairStyle/&Hairstyle_E=Trenza corona

@@ -1,5 +1,5 @@
-TutorialSection/&BasicsTitle=Lo esencial
+TutorialSection/&BasicsTitle=Conceptos básicos
 TutorialSection/&CombatTitle=Combate
 TutorialSection/&ExplorationTitle=Exploración
 TutorialSection/&InventoryTitle=Inventario
-TutorialSection/&TravelTitle=Viajar
+TutorialSection/&TravelTitle=Viajes

@@ -1,6 +1,6 @@
 MerchantCategory/&AdventuringTitle=Equipo de aventura
-MerchantCategory/&AllTitle=Todos los artículos
-MerchantCategory/&ArmorTitle=Armadura
+MerchantCategory/&AllTitle=Todos los objetos
+MerchantCategory/&ArmorTitle=Armaduras
 MerchantCategory/&CraftingTitle=Elaboración
 MerchantCategory/&DocumentTitle=Documentos
 MerchantCategory/&IngredientTitle=Ingredientes
