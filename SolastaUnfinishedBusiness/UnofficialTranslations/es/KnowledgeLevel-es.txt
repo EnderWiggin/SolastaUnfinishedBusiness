@@ -5,6 +5,6 @@ KnowledgeLevel/&MasteredTitle=Dominado (4)
 KnowledgeLevel/&ObservedDescription=Has observado a esta criatura brevemente.
 KnowledgeLevel/&ObservedTitle=Observado (1)
 KnowledgeLevel/&StudiedDescription=Has estudiado a esta criatura.
-KnowledgeLevel/&StudiedTitle=Estudió (2)
+KnowledgeLevel/&StudiedTitle=Estudiado (2)
 KnowledgeLevel/&UnknownDescription=Nunca te has encontrado con esta criatura.
 KnowledgeLevel/&UnknownTitle=Desconocido (0)

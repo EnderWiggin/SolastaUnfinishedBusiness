@@ -1,7 +1,7 @@
 Tag/&ArcaneProfessorCantripSpecialTagTitle=Profesor arcano
-Tag/&BonusCantripsCantripSpecialTagTitle=Trucos de bonificación
-Tag/&MagicalSecretsCantripOrSpellSpecialTagTitle=Cantrip o Hechizo de Secretos Mágicos
+Tag/&BonusCantripsCantripSpecialTagTitle=Trucos adicionales
+Tag/&MagicalSecretsCantripOrSpellSpecialTagTitle=Truco o conjuro de Secretos mágicos
 Tag/&MysticArcanumSpellSpecialTagTitle=Arcano místico
-Tag/&PactTomeCantripSpecialTagTitle=Trucos del pacto
-Tag/&PactTomeRitualSpellSpecialTagTitle=Rituales de pacto
-Tag/&PactTomeSpellSpecialTagTitle=Hechizos de pacto
+Tag/&PactTomeCantripSpecialTagTitle=Trucos del Pacto
+Tag/&PactTomeRitualSpellSpecialTagTitle=Rituales del Pacto
+Tag/&PactTomeSpellSpecialTagTitle=Conjuros del Pacto
