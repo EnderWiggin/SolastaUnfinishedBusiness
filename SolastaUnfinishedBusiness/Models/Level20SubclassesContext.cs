@@ -5,6 +5,7 @@ using System.Linq;
 using SolastaUnfinishedBusiness.Api;
 using SolastaUnfinishedBusiness.Api.GameExtensions;
 using SolastaUnfinishedBusiness.Api.Helpers;
+using SolastaUnfinishedBusiness.Api.LanguageExtensions;
 using SolastaUnfinishedBusiness.Behaviors;
 using SolastaUnfinishedBusiness.Builders;
 using SolastaUnfinishedBusiness.Builders.Features;
@@ -749,15 +750,10 @@ internal static class Level20SubclassesContext
                 EffectFormBuilder
                     .Create()
                     .SetBonusMode(AddBonusMode.Proficiency)
-                    .SetHealingForm(HealingComputation.Dice, 0, DieType.D1, 0, false, HealingCap.HalfMaximumHitPoints)
-                    .SetCreatedBy()
-                    .Build(),
-                EffectFormBuilder
-                    .Create()
-                    .SetBonusMode(AddBonusMode.Proficiency)
                     .SetHealingForm(HealingComputation.Dice, 0, DieType.D1, 0, false, HealingCap.MaximumHitPoints)
                     .SetCreatedBy()
                     .Build())
+            .AddCustomSubFeatures(new PhysicalPerfectionBloodiedBonusHeal())
             .AddToDB();
 
         var powerTraditionSurvivalPhysicalPerfection = FeatureDefinitionPowerBuilder
@@ -774,7 +770,9 @@ internal static class Level20SubclassesContext
                         EffectFormBuilder.ConditionForm(ConditionDefinitions.ConditionDodging),
                         EffectFormBuilder.ConditionForm(conditionTraditionSurvivalPhysicalPerfection))
                     .Build())
-            .SetOverriddenPower(PowerTraditionSurvivalUnbreakableBody)
+            .AddCustomSubFeatures(
+                ModifyPowerVisibility.Hidden,
+                new ModifyPhysicalPerfectionEffect(conditionTraditionSurvivalPhysicalPerfection))
             .AddToDB();
 
         powerTraditionSurvivalPhysicalPerfection.AddCustomSubFeatures(
@@ -1895,6 +1893,40 @@ internal static class Level20SubclassesContext
     #endregion
 
     #region Monk
+
+    private sealed class ModifyPhysicalPerfectionEffect(ConditionDefinition newCondition) : IModifyEffectDescription
+    {
+        public bool IsValid(BaseDefinition definition, RulesetCharacter character, EffectDescription effectDescription)
+        {
+            return definition == PowerTraditionSurvivalUnbreakableBody;
+        }
+
+        public EffectDescription GetEffectDescription(BaseDefinition definition, EffectDescription effectDescription, RulesetCharacter character, RulesetEffect rulesetEffect)
+        {
+            effectDescription.EffectForms.SetRange(EffectFormBuilder.ConditionForm(newCondition));
+            return effectDescription;
+        }
+    }
+
+    private sealed class PhysicalPerfectionBloodiedBonusHeal : ICharacterBeforeTurnStartListener
+    {
+        public void OnCharacterBeforeTurnStarted(GameLocationCharacter locationCharacter)
+        {
+            var character = locationCharacter.RulesetCharacter;
+            if (character == null || character.IsDeadOrDyingOrUnconscious)
+            {
+                return;
+            }
+            var halfMaxHp = character.TryGetAttributeValue(AttributeDefinitions.HitPoints) / 2;
+            var currentHp = character.CurrentHitPoints;
+            if (currentHp < halfMaxHp)
+            {
+                var proficiency = character.TryGetAttributeValue(AttributeDefinitions.ProficiencyBonus);
+                var heal = Math.Min(proficiency, halfMaxHp - currentHp);
+                character.ReceiveHealing(heal, true, character.Guid);
+            }
+        }
+    }
 
     private sealed class OnReducedToZeroHpByEnemyPhysicalPerfection(FeatureDefinitionPower powerPhysicalPerfection)
         : IOnReducedToZeroHpByEnemy
